@@ -10,7 +10,7 @@ class AppPermissions {
       Permission.contacts,
       Permission.phone,
       Permission.microphone,
-      Permission.sms;
+      Permission.sms,
     ].request();
     return result.values.every((s) => s.isGranted);
   }

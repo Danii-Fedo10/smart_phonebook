@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../core/permissions.dart';
 import '../services/contacts_service.dart';
 
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -17,8 +16,8 @@ class _HomePageState extends State<HomePage> {
   bool _denied = false;
 
   @override
-  void intState(){
-    super.instance();
+  void initState() {
+    super.initState();
     _init();
   }
 
@@ -34,6 +33,7 @@ class _HomePageState extends State<HomePage> {
       _loading = false;
     });
   }
+
   void _onSearch(String q) {
     setState(() {
       _results = q.trim().isEmpty
@@ -41,6 +41,7 @@ class _HomePageState extends State<HomePage> {
           : _service.search(q);
     });
   }
+
   @override
   Widget build(BuildContext context) {
     if (_loading) {
@@ -75,7 +76,7 @@ class _HomePageState extends State<HomePage> {
                     c.phones.isNotEmpty ? c.phones.first.number : '';
                 return ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.person)),
-                  title: Text(c.displayName),
+                  title: Text(c.displayName ?? ''),
                   subtitle: Text(phone),
                 );
               },
