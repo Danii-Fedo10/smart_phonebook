@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/permissions.dart';
 import '../services/contacts_service.dart';
+import '../services/call_service.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -10,6 +11,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   final _service = ContactsService();
+  final _caller = CallService();
   final _controller = TextEditingController();
   List<ContactMatch> _results = [];
   bool _loading = true;
@@ -76,8 +78,10 @@ class _HomePageState extends State<HomePage> {
                     c.phones.isNotEmpty ? c.phones.first.number : '';
                 return ListTile(
                   leading: const CircleAvatar(child: Icon(Icons.person)),
-                  title: Text(c.displayName ?? ''),
+                  title: Text(c.displayName),
                   subtitle: Text(phone),
+                  trailing: const Icon(Icons.call, color: Colors.green),
+                  onTap: phone.isEmpty ? null : () => _caller.call(phone),
                 );
               },
             ),
