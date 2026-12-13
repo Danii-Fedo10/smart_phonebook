@@ -81,7 +81,20 @@ class _HomePageState extends State<HomePage> {
                   title: Text(c.displayName),
                   subtitle: Text(phone),
                   trailing: const Icon(Icons.call, color: Colors.green),
-                  onTap: phone.isEmpty ? null : () => _caller.call(phone),
+                 onTap: phone.isEmpty
+    ? null
+    : () async {
+        final messenger = ScaffoldMessenger.of(context);
+        messenger.showSnackBar(
+          SnackBar(content: Text('Calling ${c.displayName}...')),
+        );
+        final ok = await _caller.call(phone);
+        if (!ok) {
+          messenger.showSnackBar(
+            const SnackBar(content: Text('Call failed or permission denied')),
+          );
+        }
+      },
                 );
               },
             ),
